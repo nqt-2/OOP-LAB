@@ -1,4 +1,4 @@
-=== Lab 01: Environment Setup and Java Basics ===
+﻿=== Lab 01: Environment Setup and Java Basics ===
 
 Exercise 6.1 - ChoosingOption:
 
@@ -32,3 +32,21 @@ Answer:
         options,
         options[0]
     );
+
+=== Lab 02: Problem Modeling and Encapsulation ===
+
+Section 8 - Constructor Overloading:
+
+Question:
+If you create a constructor method to build a DVD by title then create a constructor method to build a DVD by category. Does JAVA allow you to do this?
+
+Answer:
+No, Java does NOT allow this.
+
+Explanation:
+Both constructors would have the exact same method signature:
+    public DigitalVideoDisc(String title)
+    public DigitalVideoDisc(String category)
+
+In Java, method/constructor overloading distinguishes methods solely by their name and parameter list (the number, types, and order of parameters) â€” NOT by parameter names. Since both constructors take a single parameter of type String, the Java compiler cannot differentiate between them and will raise a duplicate method compilation error.
+
