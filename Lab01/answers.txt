@@ -1,0 +1,34 @@
+=== Lab 01: Environment Setup and Java Basics ===
+
+Exercise 6.1 - ChoosingOption:
+
+Question 1: What happens if users choose "Cancel"?
+Answer:
+When the user clicks "Cancel" (or closes the dialog), JOptionPane.showConfirmDialog() returns JOptionPane.CANCEL_OPTION (value = 2, or CLOSED_OPTION = -1 if closed).
+In the ternary expression:
+    (option == JOptionPane.YES_OPTION ? "Yes" : "No")
+since option is not equal to JOptionPane.YES_OPTION (0), the condition evaluates to false and the program displays:
+    "You've chosen: No"
+
+Question 2: How to customize the options to users, e.g. only two options: "Yes" and "No", OR "I do" and "I don't"?
+Answer:
+1. To show only "Yes" and "No" buttons, pass JOptionPane.YES_NO_OPTION to showConfirmDialog():
+    int option = JOptionPane.showConfirmDialog(
+        null,
+        "Do you want to change to the first class ticket?",
+        "Confirmation",
+        JOptionPane.YES_NO_OPTION
+    );
+
+2. To show custom button labels like "I do" and "I don't", use JOptionPane.showOptionDialog() with a custom Object[] array of options:
+    Object[] options = { "I do", "I don't" };
+    int option = JOptionPane.showOptionDialog(
+        null,
+        "Do you want to change to the first class ticket?",
+        "Confirmation",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        options,
+        options[0]
+    );

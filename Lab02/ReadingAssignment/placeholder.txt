@@ -1,0 +1,2 @@
+Placeholder file so Git tracks the ReadingAssignment folder.
+Replace this file with your mindmap (.png, .jpg, .jpeg, or .pdf) for "Why getter and setter methods are evil" once completed.
