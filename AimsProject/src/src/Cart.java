@@ -16,7 +16,32 @@ public class Cart {
 			System.out.println("The disc has been added!");
 		}
 	}
-	
+	public void addDigitalVideoDisc(DigitalVideoDisc[] dvdList){
+		if(dvdList.length <= 0){
+			System.out.println("Empty List!");
+		}
+		else{
+			for(DigitalVideoDisc dvd: dvdList){
+				addDigitalVideoDisc(dvd);
+			}
+		}
+	}
+	public void addDigitalVideoDisc(DigitalVideoDisc dvd1, DigitalVideoDisc dvd2) {
+		addDigitalVideoDisc(dvd1);
+		addDigitalVideoDisc(dvd2);
+	}
+	// public void addDigitalVideoDisc(DigitalVideoDisc... dvds){
+	// 	if(dvds.length <= 0){
+	// 		System.out.println("Empty List!");
+	// 	}
+	// 	else{
+	// 		for(DigitalVideoDisc dvd: dvds){
+	// 			addDigitalVideoDisc(dvd);
+	// 		}
+	// 	}
+	// }
+
+
 	public void removeDigitalVideoDisc(DigitalVideoDisc disc) {
 		for(int i = 0; i < this.qtyOrdered; i++) {
 			if(this.itemsOrdered[i] == disc) {
