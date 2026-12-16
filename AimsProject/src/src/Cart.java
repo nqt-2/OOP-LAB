@@ -68,10 +68,39 @@ public class Cart {
 	
 	public void print() {
 		System.out.print("***********************CART***********************");
+		System.out.println("Ordered Items:");
 		for(int i = 0; i < this.qtyOrdered; i++) {
-			System.out.print((i+1) + ". " + itemsOrdered[i].toString());
+			System.out.println((i+1) + ". " + itemsOrdered[i].toString());
 		}
 		System.out.println("Total cost: " + this.totalCost());
 		System.out.println("***************************************************");
+	}
+
+	public void search(int id){
+		boolean found = false;
+		for (int i = 0; i < this.qtyOrdered; i++){
+			if(itemsOrdered[i].getId() == id){
+				System.out.print("Match found: ");
+				System.out.println(dvd.toString());
+				found = true;
+			}
+		}
+		if(!found){
+			System.out.println("No match found!");
+		}
+	}
+
+	public void search(String title){
+		boolean found = false;
+		for (int i = 0; i < this.qtyOrdered; i++){
+			if(itemsOrdered[i].isMatch(title)){
+				System.out.print("Match found: ");
+				System.out.println(dvd.toString());
+				found = true;
+			}
+		}
+		if(!found){
+			System.out.println("No match found!");
+		}
 	}
 }

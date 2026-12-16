@@ -42,6 +42,18 @@ public class DigitalVideoDisc {
 	public String toString() {
     	return "DVD - " + title + " - " + category + " - " + director + " - " + length + ": " + cost + " $";
 	}
+
+	public boolean isMatch(String title) {
+		if (this.title == null || title == null) return false;
+		String[] keywords = title.trim().toLowerCase().split("\\s+");
+		String lowerTitle = this.title.toLowerCase();
+		for (String word : keywords) {
+			if (!word.isEmpty() && lowerTitle.contains(word)) {
+				return true;
+			}
+		}
+		return false;
+	}
 	public String getTitle() {
 		return title;
 	}
