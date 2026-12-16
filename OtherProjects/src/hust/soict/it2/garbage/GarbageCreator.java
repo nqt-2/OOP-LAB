@@ -6,7 +6,7 @@ import java.nio.file.Paths;
 
 public class GarbageCreator {
 	public static void main(String[] args) {
-		String filename = "test.exe"; // Change to the path of a large text/binary file on your machine
+		String filename = "test.exe"; 
 		byte[] inputBytes = { 0 };
 		long startTime, endTime;
 
