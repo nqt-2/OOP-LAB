@@ -77,3 +77,24 @@ in the same Cart class causes a compile-time error ("Cannot declare both..."). O
 
 3. Preference:
 In this case, varargs (DigitalVideoDisc... dvds) is preferred because it is strictly more flexible—callers can pass an existing DigitalVideoDisc[] array just like before, or pass an arbitrary number of DVD objects directly without boilerplate array creation.
+
+Section 3 - Passing Parameter:
+
+Question 1: Is JAVA a Pass by Value or a Pass by Reference programming language?
+Answer:
+Java is ALWAYS a Pass by Value programming language.
+- For primitive types, the actual value is copied and passed to the method.
+- For object types, the reference (memory address) pointing to the object is copied by value and passed to the method.
+
+Question 2: After the call of swap(jungleDVD, cinderellaDVD), why does the title of these two objects still remain?
+Answer:
+When swap(Object o1, Object o2) is called, Java copies the references of jungleDVD and cinderellaDVD into the local parameters o1 and o2.
+Inside swap(), reassigning o1 and o2 only swaps the local copies of the references. The original reference variables jungleDVD and cinderellaDVD in main() still point to their original DigitalVideoDisc objects, so their titles remain unchanged ("Jungle" and "Cinderella").
+
+Question 3: After the call of changeTitle(jungleDVD, cinderellaDVD.getTitle()), why is the title of the jungleDVD changed?
+Answer:
+When changeTitle(DigitalVideoDisc dvd, String title) is called, dvd receives a copy of the reference pointing to the same DigitalVideoDisc object as jungleDVD.
+1. Calling dvd.setTitle(title) mutates the title attribute of that shared object in the heap directly, changing it to "Cinderella".
+2. Next, dvd = new DigitalVideoDisc(oldTitle) only reassigns the local copy dvd to a new object; it does NOT change where jungleDVD in main() points.
+Therefore, after the method returns, jungleDVD still points to the original object whose title was changed to "Cinderella".
+
