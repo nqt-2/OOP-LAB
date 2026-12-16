@@ -38,7 +38,10 @@ public class DigitalVideoDisc {
 		this.title = title;
 		this.id = ++nbDigitalVideoDiscs;
 	}
-	
+	@Override
+	public String toString() {
+    	return "DVD - " + title + " - " + category + " - " + director + " - " + length + ": " + cost + " $";
+	}
 	public String getTitle() {
 		return title;
 	}

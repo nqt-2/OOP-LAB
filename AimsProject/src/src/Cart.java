@@ -66,11 +66,12 @@ public class Cart {
 		return total;
 	}
 	
-	public void printItems() {
-		System.out.print("The current Cart: ");
+	public void print() {
+		System.out.print("***********************CART***********************");
 		for(int i = 0; i < this.qtyOrdered; i++) {
-			System.out.print(itemsOrdered[i].getTitle() + ", ");
+			System.out.print((i+1) + ". " + itemsOrdered[i].toString());
 		}
-		System.out.print("\n");
+		System.out.println("Total cost: " + this.totalCost());
+		System.out.println("***************************************************");
 	}
 }
