@@ -50,3 +50,30 @@ Both constructors would have the exact same method signature:
 
 In Java, method/constructor overloading distinguishes methods solely by their name and parameter list (the number, types, and order of parameters) â€” NOT by parameter names. Since both constructors take a single parameter of type String, the Java compiler cannot differentiate between them and will raise a duplicate method compilation error.
 
+
+=== Lab 03: Basic Object-Oriented Techniques ===
+
+Section 2.1 - Overloading by differing types of parameter:
+
+Question:
+Try to add a method addDigitalVideoDisc which allows to pass an arbitrary number of arguments for dvd. Compare to an array parameter. What do you prefer in this case?
+
+Answer:
+1. Conflict note:
+In Java, varargs (DigitalVideoDisc... dvds) is compiled down to an array parameter (DigitalVideoDisc[] dvds) under the hood. Therefore, declaring both:
+    public void addDigitalVideoDisc(DigitalVideoDisc[] dvdList)
+    public void addDigitalVideoDisc(DigitalVideoDisc... dvds)
+in the same Cart class causes a compile-time error ("Cannot declare both..."). Only one of them can be kept in the class.
+
+2. Comparison:
+- Array parameter (DigitalVideoDisc[] dvdList):
+  + Caller must explicitly create and pass a DigitalVideoDisc[] array (e.g. cart.addDigitalVideoDisc(new DigitalVideoDisc[]{dvd1, dvd2})).
+  + Cannot pass individual DVD arguments directly (e.g. cart.addDigitalVideoDisc(dvd1, dvd2, dvd3) is invalid).
+  + Can be placed anywhere in the parameter list.
+- Varargs parameter (DigitalVideoDisc... dvds):
+  + More flexible for callers: accepts zero, one, or multiple comma-separated arguments (cart.addDigitalVideoDisc(dvd1, dvd2, dvd3)) AND still accepts an array (cart.addDigitalVideoDisc(dvdArray)).
+  + Must be the last parameter in the method signature (which is fine here since there is only one parameter).
+  + Slightly hides array creation at the call site (Java creates the array implicitly).
+
+3. Preference:
+In this case, varargs (DigitalVideoDisc... dvds) is preferred because it is strictly more flexible—callers can pass an existing DigitalVideoDisc[] array just like before, or pass an arbitrary number of DVD objects directly without boilerplate array creation.
